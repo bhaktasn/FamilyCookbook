@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root {
+  /* Floured cutting board palette */
+  --flour: #f2e8d2;
+  --flour-deep: #e9dcbf;
+  --parchment: #fbf4e2;
+  --parchment-hi: #fff9ec;
+  --ink: #38271a;
+  --ink-soft: #6e4f37;
+  --board: #a9743f;
+  --board-dark: #5c3925;
+  --board-deep: #3f2512;
+  --terracotta: #b14a2a;
+  --terracotta-dark: #8a3318;
+  --sage: #6c7a4c;
+  --honey: #c98a3a;
+  --crust: rgba(92, 57, 37, 0.24);
+  --crust-soft: rgba(92, 57, 37, 0.12);
+
+  --background: var(--flour);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-terracotta: var(--terracotta);
+  --color-sage: var(--sage);
+  --color-honey: var(--honey);
+  --color-parchment: var(--parchment);
+  --color-board-dark: var(--board-dark);
+  --font-sans: var(--font-nunito), Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-color: var(--flour);
+  /* Soft kitchen light + a faint dusting of flour over the board */
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.6), transparent 42%),
+    radial-gradient(circle at 88% 6%, rgba(255, 255, 255, 0.4), transparent 38%),
+    radial-gradient(rgba(92, 57, 37, 0.05) 1px, transparent 1.5px),
+    radial-gradient(rgba(92, 57, 37, 0.04) 1px, transparent 1.5px);
+  background-size: auto, auto, 15px 15px, 27px 27px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    8px 12px;
+  background-attachment: fixed, fixed, scroll, scroll;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: rgba(177, 74, 42, 0.22);
+}
+
+/* ── Wood board surfaces ─────────────────────────────────────────── */
+.wood {
+  position: relative;
+  color: #fbe7c9;
+  background-color: #845731;
+  background-image:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.12), transparent 32%),
+    repeating-linear-gradient(
+      91deg,
+      rgba(58, 32, 14, 0.2) 0,
+      rgba(58, 32, 14, 0.2) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      89deg,
+      rgba(255, 238, 209, 0.06) 0,
+      rgba(255, 238, 209, 0.06) 3px,
+      transparent 3px,
+      transparent 15px
+    ),
+    radial-gradient(circle at 78% 30%, rgba(58, 32, 14, 0.28), transparent 9%),
+    linear-gradient(180deg, #9a6336, #7c4f2a 55%, #6a4124);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 238, 209, 0.1),
+    inset 0 20px 60px rgba(0, 0, 0, 0.2),
+    inset 0 -16px 40px rgba(0, 0, 0, 0.16);
+}
+
+.wood-edge {
+  border: 1px solid rgba(58, 32, 14, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 238, 209, 0.1),
+    inset 0 20px 60px rgba(0, 0, 0, 0.2),
+    0 18px 44px rgba(58, 32, 14, 0.28);
+}
+
+/* ── Parchment cards ─────────────────────────────────────────────── */
+.panel {
+  position: relative;
+  border-radius: 14px;
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(rgba(92, 57, 37, 0.035) 1px, transparent 1.4px);
+  background-size: auto, 17px 17px;
+  border: 1px solid var(--crust);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 14px 30px rgba(74, 43, 24, 0.1);
+}
+
+.panel-hover {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.panel-hover:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 22px 44px rgba(74, 43, 24, 0.16);
+}
+
+/* ── Form fields ─────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  border: 1px solid var(--crust);
+  background: rgba(255, 251, 240, 0.96);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(92, 57, 37, 0.08);
+  transition: 140ms ease;
+}
+
+.field:focus {
+  border-color: var(--terracotta);
+  box-shadow:
+    0 0 0 3px rgba(177, 74, 42, 0.16),
+    inset 0 1px 2px rgba(92, 57, 37, 0.08);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 10px;
+  padding: 0.62rem 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: 150ms ease;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-image: linear-gradient(180deg, #bd5230, #a3431f);
+  color: #fff6e6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 18px rgba(138, 51, 24, 0.28);
+}
+
+.btn-primary:hover {
+  background-image: linear-gradient(180deg, #a8451f, #88311a);
+}
+
+.btn-secondary {
+  background: rgba(255, 249, 236, 0.9);
+  border: 1px solid var(--crust);
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(74, 43, 24, 0.08);
+}
+
+.btn-secondary:hover {
+  background: #fffdf6;
+  border-color: rgba(92, 57, 37, 0.36);
+}
+
+/* ── Decorative bits ─────────────────────────────────────────────── */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background: #f0dab7;
+  border: 1px solid var(--crust-soft);
+  padding: 0.26rem 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7a4a2a;
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 13px;
+  background: #f0dab7;
+  color: var(--terracotta);
+  border: 1px solid var(--crust-soft);
+  flex: none;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  background-image: linear-gradient(180deg, #bd5230, #9c3f1d);
+  color: #fff6e6;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 14px rgba(138, 51, 24, 0.26);
+  flex: none;
+}
+
+/* Dashed/stitched rule with breathing room — a rustic divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(92, 57, 37, 0.32) 0,
+    rgba(92, 57, 37, 0.32) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+}
+
+/* A thin terracotta seam to crown hero panels */
+.seam-top {
+  border-top: 3px solid var(--terracotta);
+}
